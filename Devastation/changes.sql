@@ -1,0 +1,12 @@
+INSERT INTO Unit_FreePromotions (UnitType, PromotionType)
+SELECT Type, 'PROMOTION_SCORCHED_EARTH'
+FROM Units
+WHERE CombatClass = 'UNITCOMBAT_NAVALMELEE';
+
+CREATE TRIGGER ScorchedEarthAssignment
+AFTER INSERT ON Units
+WHEN NEW.CombatClass = 'UNITCOMBAT_NAVALMELEE'
+BEGIN
+    INSERT INTO Unit_FreePromotions (UnitType, PromotionType)
+    VALUES (NEW.Type, 'PROMOTION_SCORCHED_EARTH');
+END;

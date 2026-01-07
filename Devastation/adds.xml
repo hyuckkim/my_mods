@@ -1,0 +1,56 @@
+<GameData>
+	<UnitPromotions>
+		<Row>
+			<Type>PROMOTION_SCORCHED_EARTH</Type>
+			<Description>TXT_KEY_PROMOTION_SCORCHED_EARTH</Description>
+			<Help>TXT_KEY_PROMOTION_SCORCHED_EARTH_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<OrderPriority>99</OrderPriority>
+			<PortraitIndex>59</PortraitIndex> <IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_SCORCHED_EARTH</PediaEntry>
+			<CannotBeChosen>true</CannotBeChosen> <LostWithUpgrade>false</LostWithUpgrade> </Row>
+	</UnitPromotions>
+
+	<Language_en_US>
+		<Row Tag="TXT_KEY_PROMOTION_SCORCHED_EARTH">
+			<Text>Scorched Earth</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_SCORCHED_EARTH_HELP">
+			<Text>Can immediately destroy an adjacent, unguarded Barbarian Camp.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_SCORCHED_EARTH">
+			<Text>Scorched Earth</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_SCORCHED_EARTH_HELP">
+			<Text>Instantly destroys an adjacent Barbarian Camp and grants rewards. There must be no unit on the camp tile.</Text>
+		</Row>
+    <Row Tag="TXT_KEY_SCORCHED_EARTH">
+      <Text>Destroy adjacent Barbarian Encampments!</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SCORCHED_EARTH_NO_TARGET">
+      <Text>Destroy adjacent Barbarian Encampments![NEWLINE][NEWLINE][COLOR_NEGATIVE_TEXT]No adjacent encampments found, or the encampment is currently occupied by Barbarians.[ENDCOLOR]</Text>
+    </Row>
+	</Language_en_US>
+
+	<Language_ko_KR>
+		<Row Tag="TXT_KEY_PROMOTION_SCORCHED_EARTH">
+			<Text>초토화</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_SCORCHED_EARTH_HELP">
+			<Text>인접한 비어있는 야만인 주둔지를 즉시 파괴할 수 있습니다.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_SCORCHED_EARTH">
+			<Text>초토화 실행</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_SCORCHED_EARTH_HELP">
+			<Text>인접한 야만인 주둔지를 파괴하고 보상을 획득합니다. 주둔지 위에 유닛이 없어야 합니다.</Text>
+		</Row>
+    <Row Tag="TXT_KEY_SCORCHED_EARTH">
+      <Text>인접한 야만인 주둔지를 파괴합니다!</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SCORCHED_EARTH_NO_TARGET">
+      <Text>인접한 야만인 주둔지를 파괴합니다![NEWLINE][NEWLINE][COLOR_NEGATIVE_TEXT]인접한 야만인 주둔지가 없거나 주둔지에 주둔 중인 야만인이 존재합니다.[ENDCOLOR]</Text>
+    </Row>
+	</Language_ko_KR>
+</GameData>
