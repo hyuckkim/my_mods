@@ -895,48 +895,62 @@ function PopulateGiftChoices()
 	
 	local iActivePlayer = Game.GetActivePlayer();
 	local pActivePlayer = Players[iActivePlayer];
-	
-	-- Small Gold
 	local iNumGoldPlayerHas = pActivePlayer:GetGold();
 	
-	iGold = iGoldGiftSmall;
-	iLowestGold = iGold;
-	iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
-	local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
-	if (iNumGoldPlayerHas < iGold) then
-		buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
-		Controls.SmallGiftAnim:SetHide(true);
-	else
-		Controls.SmallGiftAnim:SetHide(false);
-	end
-	Controls.SmallGift:SetText(buttonText);
-	SetButtonSize(Controls.SmallGift, Controls.SmallGiftButton, Controls.SmallGiftAnim, Controls.SmallGiftButtonHL);
+	-- Small Gold
+	if (iGoldGiftSmall == 0) then
+        Controls.SmallGiftButton:SetHide(true);
+    else
+        Controls.SmallGiftButton:SetHide(false);
+        iGold = iGoldGiftSmall;
+        iLowestGold = iGold;
+        iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
+        local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
+        if (iNumGoldPlayerHas < iGold) then
+            buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
+            Controls.SmallGiftAnim:SetHide(true);
+        else
+            Controls.SmallGiftAnim:SetHide(false);
+        end
+        Controls.SmallGift:SetText(buttonText);
+        SetButtonSize(Controls.SmallGift, Controls.SmallGiftButton, Controls.SmallGiftAnim, Controls.SmallGiftButtonHL);
+    end
 	
 	-- Medium Gold
-	iGold = iGoldGiftMedium;
-	iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
-	local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
-	if (iNumGoldPlayerHas < iGold) then
-		buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
-		Controls.MediumGiftAnim:SetHide(true);
-	else
-		Controls.MediumGiftAnim:SetHide(false);
-	end
-	Controls.MediumGift:SetText(buttonText);
-	SetButtonSize(Controls.MediumGift, Controls.MediumGiftButton, Controls.MediumGiftAnim, Controls.MediumGiftButtonHL);
-	
+    if (iGoldGiftMedium == 0) then
+        Controls.MediumGiftButton:SetHide(true);
+    else
+        Controls.MediumGiftButton:SetHide(false);
+        iGold = iGoldGiftMedium;
+        iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
+        local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
+        if (iNumGoldPlayerHas < iGold) then
+            buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
+            Controls.MediumGiftAnim:SetHide(true);
+        else
+            Controls.MediumGiftAnim:SetHide(false);
+        end
+        Controls.MediumGift:SetText(buttonText);
+        SetButtonSize(Controls.MediumGift, Controls.MediumGiftButton, Controls.MediumGiftAnim, Controls.MediumGiftButtonHL);
+    end
+
 	-- Large Gold
-	iGold = iGoldGiftLarge;
-	iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
-	local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
-	if (iNumGoldPlayerHas < iGold) then
-		buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
-		Controls.LargeGiftAnim:SetHide(true);
-	else
-		Controls.LargeGiftAnim:SetHide(false);
-	end
-	Controls.LargeGift:SetText(buttonText);
-	SetButtonSize(Controls.LargeGift, Controls.LargeGiftButton, Controls.LargeGiftAnim, Controls.LargeGiftButtonHL);
+    if (iGoldGiftLarge == 0) then
+        Controls.LargeGiftButton:SetHide(true);
+    else
+        Controls.LargeGiftButton:SetHide(false);
+	    iGold = iGoldGiftLarge;
+        iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
+        local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
+        if (iNumGoldPlayerHas < iGold) then
+            buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
+            Controls.LargeGiftAnim:SetHide(true);
+        else
+            Controls.LargeGiftAnim:SetHide(false);
+        end
+        Controls.LargeGift:SetText(buttonText);
+        SetButtonSize(Controls.LargeGift, Controls.LargeGiftButton, Controls.LargeGiftAnim, Controls.LargeGiftButtonHL);
+    end
 	
 	-- Unit
 	local iInfluence = pPlayer:GetFriendshipFromUnitGift(iActivePlayer, false, true);
