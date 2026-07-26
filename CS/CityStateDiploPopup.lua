@@ -51,11 +51,6 @@ end
 function UpdateButtonStack()
 	Controls.GiveStack:CalculateSize();
     Controls.GiveStack:ReprocessAnchoring();
-
-	--CSD
-
-	Controls.GiveStackCSD:CalculateSize();
-    Controls.GiveStackCSD:ReprocessAnchoring();
     
     Controls.TakeStack:CalculateSize();
     Controls.TakeStack:ReprocessAnchoring();
@@ -639,8 +634,6 @@ function OnDisplay()
 	SetButtonSize(Controls.MarriageLabel, Controls.MarriageButton, Controls.MarriageAnim, Controls.MarriageButtonHL)
 	-- END
 	Controls.GiveStack:SetHide(true);
---CSD
-	Controls.GiveStackCSD:SetHide(true);
 -- END
 	Controls.TakeStack:SetHide(true);
 	Controls.ButtonStack:SetHide(false);
@@ -845,21 +838,10 @@ Controls.NoUnitSpawningButton:RegisterCallback( Mouse.eLClick, OnStopStartSpawni
 -- Open Give Submenu
 ----------------------------------------------------------------
 function OnGiveButtonClicked ()
---CSD LUA CHANGE FOR GIFTS
-	local iGoldGiftLarge = GameDefines["MINOR_GOLD_GIFT_LARGE"];
-	if (iGoldGiftLarge == 0) then
-		Controls.GiveStackCSD:SetHide(false);
-		Controls.GiveStack:SetHide(true);
-		Controls.TakeStack:SetHide(true);
-		Controls.ButtonStack:SetHide(true);
-		PopulateGiftChoices();
-	else
-		Controls.GiveStackCSD:SetHide(true);
-		Controls.GiveStack:SetHide(false);
-		Controls.TakeStack:SetHide(true);
-		Controls.ButtonStack:SetHide(true);
-		PopulateGiftChoices();
-	end
+    Controls.GiveStack:SetHide(false);
+    Controls.TakeStack:SetHide(true);
+    Controls.ButtonStack:SetHide(true);
+    PopulateGiftChoices();
 end
 Controls.GiveButton:RegisterCallback( Mouse.eLClick, OnGiveButtonClicked );
 
@@ -867,8 +849,6 @@ Controls.GiveButton:RegisterCallback( Mouse.eLClick, OnGiveButtonClicked );
 -- Open Take Submenu
 ----------------------------------------------------------------
 function OnTakeButtonClicked ()
--- CSD
-	Controls.GiveStackCSD:SetHide(true);
 	Controls.GiveStack:SetHide(true);
 	Controls.TakeStack:SetHide(false);
 	Controls.ButtonStack:SetHide(true);
@@ -1079,8 +1059,6 @@ Controls.TileImprovementGiftButton:RegisterCallback( Mouse.eLClick, OnGiftTileIm
 -- Close Give Submenu
 ----------------------------------------------------------------
 function OnCloseGive()
---CSD
-	Controls.GiveStackCSD:SetHide(true);
 	Controls.GiveStack:SetHide(true);
 	Controls.TakeStack:SetHide(true);
 	Controls.ButtonStack:SetHide(false);
@@ -1295,8 +1273,6 @@ Controls.DenyInfluenceButton:RegisterCallback( Mouse.eLClick, OnNoQuestInfluence
 -- Close Take Submenu
 ----------------------------------------------------------------
 function OnCloseTake()
---CSD
-	Controls.GiveStackCSD:SetHide(true);
 	Controls.GiveStack:SetHide(true);
 	Controls.TakeStack:SetHide(true);
 	Controls.ButtonStack:SetHide(false);
